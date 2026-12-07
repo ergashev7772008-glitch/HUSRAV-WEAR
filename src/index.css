@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #FAFAFA;
+  --color-stone: #F3F3F2;
+  --color-ink: #111111;
+  --color-muted: #666664;
+  --color-hairline: #E5E5E3;
+  --color-crimson: #B82925;
+}
+
+:root {
+  --ts-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ts-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    font-family: var(--font-sans);
+    background-color: #FAFAFA;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* TasteSkill 2.5 Motion Layer: Button step (+1px hover, -1px + 0.985 press) */
+.ts-btn {
+  transition:
+    transform 150ms var(--ts-ease),
+    background-color 150ms var(--ts-ease),
+    border-color 150ms var(--ts-ease),
+    color 150ms var(--ts-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.ts-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 90ms;
+}
+
+/* TasteSkill Arrow Glide (+3px right on pointer hover) */
+.ts-arrow {
+  transition: transform 150ms var(--ts-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .ts-arrow,
+  .ts-btn:hover .ts-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* TasteSkill Drawn Underline for Navigation & Running Links */
+.ts-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ts-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 150ms var(--ts-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-link:hover::after,
+  .ts-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* TasteSkill Linked Card (2px lift, 1.03x internal image zoom over 600ms) */
+.ts-card {
+  transition:
+    transform 180ms var(--ts-ease),
+    border-color 180ms var(--ts-ease),
+    box-shadow 180ms var(--ts-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-card:hover {
+    transform: translateY(-2px);
+    border-color: #C9C9C5;
+    box-shadow: 0 18px 34px -16px rgba(17, 17, 17, 0.14);
+  }
+}
+
+.ts-card-img {
+  transition: transform 600ms var(--ts-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-card:hover .ts-card-img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

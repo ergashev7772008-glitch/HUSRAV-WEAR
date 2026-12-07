@@ -1,0 +1,8 @@
+{
+  "name": "Remix husrav wear — Zamonaviy Kiyim Do\u0027koni",
+  "description": "O\u0027zbekistonning yetakchi erkaklar, ayollar va bolalar kiyimlari brendi — zamonaviy kolleksiya, primerka bilan yetkazib berish va rasmiy do\u0027konlar tarmog\u0027i.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
